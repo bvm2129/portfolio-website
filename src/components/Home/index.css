@@ -1,0 +1,114 @@
+.main-head-container {
+  min-height: 100vh;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4rem 10%;
+  min-height: 80vh;
+  gap: 4rem;
+}
+
+.quote {
+  max-width: 650px;
+}
+
+.quote h3 {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--current-accent);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.quote h1 {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(45deg, var(--current-accent), var(--current-accent-sec));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.quote p {
+  font-size: 1.2rem;
+  color: var(--current-text-sec);
+  margin-bottom: 0.5rem;
+}
+
+.photo {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.photo::before {
+  content: '';
+  position: absolute;
+  width: 110%;
+  height: 110%;
+  border: 2px solid var(--current-accent);
+  border-radius: 50%;
+  animation: rotate 10s linear infinite;
+  border-style: dashed;
+  opacity: 0.5;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.photo img {
+  border-radius: 50%;
+  height: clamp(250px, 30vw, 400px);
+  width: clamp(250px, 30vw, 400px);
+  object-fit: cover;
+  border: 8px solid var(--current-bg-sec);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  z-index: 1;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.skills-section {
+  padding: 6rem 10%;
+  background-color: var(--current-bg-sec);
+  border-radius: 40px 40px 0 0;
+  box-shadow: 0 -20px 40px rgba(0,0,0,0.05);
+}
+
+.skill-heading {
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 4rem;
+  color: var(--current-text);
+}
+
+@media (max-width: 992px) {
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 2rem 5%;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .quote h1 {
+    font-size: 2.5rem;
+  }
+  .skills-section {
+    padding: 4rem 5%;
+  }
+}

@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Light Mode Palette */
+  --light-bg-primary: #F3E3D0;
+  --light-bg-secondary: #D2C4B4;
+  --light-accent-1: #81A6C6;
+  --light-accent-2: #AACDDC;
+  --light-text: #2D3436;
+  --light-text-secondary: #636E72;
+
+  /* Dark Mode Palette */
+  --dark-bg-primary: #0B2447;
+  --dark-bg-secondary: #19376D;
+  --dark-accent-1: #576CBC;
+  --dark-accent-2: #A5D7E8;
+  --dark-text: #F9F9F9;
+  --dark-text-secondary: #B2BEC3;
+
+  /* Global Settings */
+  --transition-speed: 0.3s;
+  --border-radius: 12px;
+  --glass-blur: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Base Classes for Mode Toggle */
+.light-mode {
+  background-color: var(--light-bg-primary);
+  color: var(--light-text);
+  --current-bg: var(--light-bg-primary);
+  --current-bg-sec: var(--light-bg-secondary);
+  --current-accent: var(--light-accent-1);
+  --current-accent-sec: var(--light-accent-2);
+  --current-text: var(--light-text);
+  --current-text-sec: var(--light-text-secondary);
+}
+
+.dark-mode {
+  background-color: var(--dark-bg-primary);
+  color: var(--dark-text);
+  --current-bg: var(--dark-bg-primary);
+  --current-bg-sec: var(--dark-bg-secondary);
+  --current-accent: var(--dark-accent-1);
+  --current-accent-sec: var(--dark-accent-2);
+  --current-text: var(--dark-text);
+  --current-text-sec: var(--dark-text-secondary);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--current-accent);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--current-accent-sec);
+}

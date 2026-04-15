@@ -1,0 +1,84 @@
+.light-sec-one, .dark-sec-one {
+  padding: 8rem 10%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.about-head-light, .about-head-dark {
+  font-size: clamp(3rem, 10vw, 5rem);
+  font-weight: 800;
+  margin-bottom: 2rem;
+  background: linear-gradient(45deg, var(--current-accent), var(--current-accent-sec));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.light-para, .dark-para {
+  font-size: 1.25rem;
+  line-height: 1.8;
+  max-width: 800px;
+  color: var(--current-text-sec);
+}
+
+.light-span, .dark-span {
+  color: var(--current-accent);
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+/* 🔥 Projects Section */
+.projects {
+  position: relative;
+  background-color: var(--current-bg-sec);
+  overflow: hidden;
+}
+
+.projects-heading {
+  position: sticky;
+  top: 40vh;
+  text-align: center;
+  font-size: clamp(4rem, 15vw, 10rem);
+  font-weight: 900;
+  letter-spacing: -5px;
+  color: var(--current-accent);
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rem;
+  padding: 4rem 10%;
+  position: relative;
+  z-index: 1;
+}
+
+.project-card {
+  width: 100%;
+  max-width: 800px;
+  padding: 3rem;
+  border-radius: var(--border-radius);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--current-accent);
+}
+
+@media (max-width: 768px) {
+  .light-sec-one, .dark-sec-one {
+    padding: 4rem 5%;
+  }
+}
